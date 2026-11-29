@@ -79,7 +79,57 @@
             `<p class="muted small">الدخول بالاسم + كود شخصي فقط. الموديل نفسه بيشتغل على السيرفر ومحدش بينزّله.</p>`;
     }
 
+    // ── Phase 2: needed letters and how many NEW people recorded each ────────
+    async function loadNeededLetters() {
+        const cfg = window.AsharaConfig;
+        let pr;
+        try { pr = await (await fetch('assets/data/letter-priority.json', { cache: 'no-cache' })).json(); }
+        catch { return; }
+        const section = $('needed-section');
+        section.hidden = false;
+        $('phase-title').textContent = `${pr.phase_name} — الحروف المطلوبة`;
+        $('phase-sub').textContent = `من ${pr.phase_start_label}: الهدف ${pr.goal_new_people} شخص جديد لكل حرف. الأرقام دي بتحسب بس اللي اتسجل من بداية المرحلة.`;
+
+        let rows = [];
+        try {
+            const url = `${cfg.SUPABASE_URL}/rest/v1/letter_samples?select=contributor,letter,sample_count&created_at=gte.${encodeURIComponent(pr.phase_start)}&limit=10000`;
+            const r = await fetch(url, { headers: { apikey: cfg.SUPABASE_KEY, Authorization: `Bearer ${cfg.SUPABASE_KEY}` } });
+            if (r.ok) rows = (await r.json()).filter(x => !String(x.contributor || '').startsWith('__'));
+        } catch { }
+
+        const people = new Set(rows.map(x => x.contributor.trim()));
+        const byLetter = {};
+        for (const x of rows) {
+            const b = byLetter[x.letter] ||= { people: new Set(), samples: 0 };
+            b.people.add(x.contributor.trim());
+            b.samples += Number(x.sample_count || 0);
+        }
+        $('phase-people').textContent = people.size;
+        $('phase-samples').textContent = rows.reduce((s, x) => s + Number(x.sample_count || 0), 0).toLocaleString('en');
+
+        const goal = pr.goal_new_people;
+        const entries = Object.entries(pr.letters).sort((a, b) => b[1].error - a[1].error);
+        $('phase-done').textContent = `${entries.filter(([l]) => (byLetter[l]?.people.size || 0) >= goal).length} / ${entries.length}`;
+        $('needed-table').innerHTML = entries.map(([letter, p]) => {
+            const lv = pr.levels[p.level] || { label: p.level, color: 'amber' };
+            const n = byLetter[letter]?.people.size || 0;
+            const pct = Math.min(100, Math.round(n / goal * 100));
+            return `<div class="nt-row lvl-${lv.color}">
+                <span class="nt-char">${esc(letter)}</span>
+                <div class="nt-info">
+                    <div><span class="nt-level">${esc(lv.label)}</span> الموديل بيغلط ${Math.round(p.error * 100)}%${p.confused_with?.length ? ` · بيتلخبط مع ${p.confused_with.map(esc).join('، ')}` : ''}</div>
+                    ${p.note ? `<div class="nt-note">${esc(p.note)}</div>` : ''}
+                </div>
+                <div class="nt-progress">
+                    <div class="nt-count"><b>${n}</b> / ${goal} شخص جديد</div>
+                    <div class="progress-bar-container" style="height: 8px;"><div class="progress-bar-fill" style="width: ${pct}%"></div></div>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+        loadNeededLetters();
         loadModelInfo();
         loadAccessLog();
         const refresh = $('btn-refresh-data');

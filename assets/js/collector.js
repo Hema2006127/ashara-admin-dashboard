@@ -30,9 +30,79 @@ class AsharaCollectorEngine {
         this.recentWristPositions = [];
         this.isHandStable = false;
 
-        // Contributor local counts
+        // Contributor local counts (current collection phase only)
         this.contributorCounts = {};
         this.config.LETTERS.forEach(l => this.contributorCounts[l] = 0);
+
+        // Needed letters + phase start, from assets/data/letter-priority.json
+        this.priority = null;
+    }
+
+    // ── Collection phase & needed letters ─────────────────────────────────
+    async _loadPriority() {
+        try {
+            const r = await fetch('assets/data/letter-priority.json', { cache: 'no-cache' });
+            if (r.ok) this.priority = await r.json();
+        } catch (e) {
+            console.warn('letter-priority.json not available', e);
+        }
+    }
+
+    _phaseStart() {
+        return this.priority ? this.priority.phase_start : null;
+    }
+
+    _countsKey(name) {
+        return `ashara_local_counts_p${this.priority ? this.priority.phase : 1}_${name}`;
+    }
+
+    _letterPriority(letter) {
+        return (this.priority && this.priority.letters && this.priority.letters[letter]) || null;
+    }
+
+    /** Samples wanted per letter in this phase: 2 rounds for needed letters, 1 for the rest. */
+    _targetFor(letter) {
+        const per = this.config.SAMPLES_PER_ROUND || 50;
+        if (!this.priority) return this.config.TARGET_PER_LETTER;
+        const rounds = this.priority.rounds || { default: 1, priority: 2 };
+        return per * (this._letterPriority(letter) ? rounds.priority : rounds.default);
+    }
+
+    /** Next letter to record: unfinished needed letters first (worst first), then any unfinished letter. */
+    _nextNeededIndex() {
+        const L = this.config.LETTERS;
+        const left = l => (this.contributorCounts[l] || 0) < this._targetFor(l);
+        const needed = L.filter(l => this._letterPriority(l) && left(l))
+            .sort((a, b) => this._letterPriority(b).error - this._letterPriority(a).error);
+        const pick = needed[0] || L.find(left);
+        return pick ? L.indexOf(pick) : -1;
+    }
+
+    _renderNeededPanel() {
+        const panel = document.getElementById('needed-panel');
+        if (!panel || !this.priority) return;
+        panel.hidden = false;
+        const levels = this.priority.levels || {};
+        const entries = Object.entries(this.priority.letters || {}).sort((a, b) => b[1].error - a[1].error);
+        document.getElementById('needed-title').textContent = `${this.priority.phase_name || 'الحروف المطلوبة'} — بدأت ${this.priority.phase_start_label || ''}`;
+        document.getElementById('needed-sub').textContent =
+            'سجّل جولة لكل الحروف، وجولتين للحروف المطلوبة. عدّاد المرحلة دي بيبدأ من الصفر.';
+        document.getElementById('needed-list').innerHTML = entries.map(([letter, p]) => {
+            const have = this.contributorCounts[letter] || 0, target = this._targetFor(letter);
+            const done = have >= target;
+            const lv = levels[p.level] || { label: p.level, color: 'amber' };
+            return `<button class="needed-item lvl-${lv.color}${done ? ' done' : ''}" data-letter="${letter}" title="${p.note || ''}">
+                <span class="ni-char">${letter}</span>
+                <span class="ni-meta"><b>${lv.label}</b> · الموديل بيغلط ${Math.round(p.error * 100)}%</span>
+                <span class="ni-prog">${done ? '<i class="fa-solid fa-circle-check"></i> تم' : `${have}/${target}`}</span>
+            </button>`;
+        }).join('');
+    }
+
+    _goToNextNeeded() {
+        const i = this._nextNeededIndex();
+        if (i >= 0) this.setLetter(i);
+        else this.showToast('خلصت كل الحروف المطلوبة في المرحلة دي 🎉');
     }
 
     async init() {
@@ -44,6 +114,14 @@ class AsharaCollectorEngine {
 
         this._setupDOMListeners();
         this._setupKeyboardShortcuts();
+        await this._loadPriority();
+        const nextBtn = document.getElementById('needed-next-btn');
+        if (nextBtn) nextBtn.addEventListener('click', () => this._goToNextNeeded());
+        const neededList = document.getElementById('needed-list');
+        if (neededList) neededList.addEventListener('click', (e) => {
+            const b = e.target.closest('[data-letter]');
+            if (b) this.setLetter(this.config.LETTERS.indexOf(b.dataset.letter));
+        });
         this._renderLettersBar();
         this.setLetter(0);
 
@@ -55,6 +133,9 @@ class AsharaCollectorEngine {
             if (nameInput) nameInput.value = this.contributor;
             await this.loadContributorData(this.contributor);
         }
+        const firstNeeded = this._nextNeededIndex();
+        if (firstNeeded >= 0) this.setLetter(firstNeeded);
+        this._renderNeededPanel();
 
         this._checkOfflineQueue();
         await this._initMediaPipe();
@@ -208,7 +289,9 @@ class AsharaCollectorEngine {
         this.config.LETTERS.forEach(l => counts[l] = 0);
 
         try {
-            const url = `${this.config.SUPABASE_URL}/rest/v1/letter_samples?select=letter,sample_count&contributor=eq.${encodeURIComponent(name)}`;
+            // Only rows from the current collection phase count (old data is kept separately)
+            const since = this._phaseStart() ? `&created_at=gte.${encodeURIComponent(this._phaseStart())}` : '';
+            const url = `${this.config.SUPABASE_URL}/rest/v1/letter_samples?select=letter,sample_count&contributor=eq.${encodeURIComponent(name)}${since}`;
             const headers = {
                 "apikey": this.config.SUPABASE_KEY,
                 "Authorization": `Bearer ${this.config.SUPABASE_KEY}`
@@ -230,14 +313,15 @@ class AsharaCollectorEngine {
         } catch (e) {
             console.warn("Could not query contributor stats from Supabase:", e);
             // Fallback to local cache if offline
-            const localCache = JSON.parse(localStorage.getItem('ashara_local_counts_' + name) || '{}');
+            const localCache = JSON.parse(localStorage.getItem(this._countsKey(name)) || '{}');
             Object.keys(localCache).forEach(k => counts[k] = (counts[k] || 0) + localCache[k]);
         }
 
         // Include any unsynced offline queue items for this user
         const queue = this.db.getPendingQueue();
+        const phaseStart = this._phaseStart() ? Date.parse(this._phaseStart()) : 0;
         queue.forEach(item => {
-            if (item.contributor === name) {
+            if (item.contributor === name && Date.parse(item.created_at || item.queuedAt || 0) >= phaseStart) {
                 const l = (item.letter || '').trim();
                 const c = parseInt(item.sample_count || 50, 10);
                 if (counts[l] !== undefined) {
@@ -249,11 +333,12 @@ class AsharaCollectorEngine {
         });
 
         this.contributorCounts = counts;
-        localStorage.setItem('ashara_local_counts_' + name, JSON.stringify(counts));
+        try { localStorage.setItem(this._countsKey(name), JSON.stringify(counts)); } catch { }
 
         this._updateContributorStats();
         this._renderLettersBar();
         this._updateLetterCardUI();
+        this._renderNeededPanel();
     }
 
     async _initMediaPipe() {
@@ -557,12 +642,19 @@ class AsharaCollectorEngine {
         // Update local contributor counts immediately
         const currentCount = this.contributorCounts[letter] || 0;
         this.contributorCounts[letter] = currentCount + samplesToUpload.length;
-        localStorage.setItem('ashara_local_counts_' + this.contributor, JSON.stringify(this.contributorCounts));
+        try { localStorage.setItem(this._countsKey(this.contributor), JSON.stringify(this.contributorCounts)); } catch { }
+
+        // Letter finished for this phase → move to the next needed letter
+        if (this.contributorCounts[letter] >= this._targetFor(letter)) {
+            const next = this._nextNeededIndex();
+            if (next >= 0) this.currentLetterIndex = next;
+        }
 
         // Recompute and update UI
         this._updateContributorStats();
         this._renderLettersBar();
         this._updateLetterCardUI();
+        this._renderNeededPanel();
         this._checkOfflineQueue();
 
         const toastMsg = result.offline
@@ -612,8 +704,22 @@ class AsharaCollectorEngine {
         }
 
         const count = this.contributorCounts[letter] || 0;
-        const target = this.config.TARGET_PER_LETTER;
+        const target = this._targetFor(letter);
         const pct = Math.min(100, Math.round((count / target) * 100));
+
+        const prioBox = document.getElementById('guide-priority');
+        const p = this._letterPriority(letter);
+        if (prioBox) {
+            prioBox.hidden = !p;
+            if (p) {
+                const lv = (this.priority.levels || {})[p.level] || { label: p.level, color: 'amber' };
+                prioBox.className = `guide-priority lvl-${lv.color}`;
+                prioBox.innerHTML = `<div class="gp-head"><i class="fa-solid fa-triangle-exclamation"></i> ${lv.label}: الموديل بيغلط في الحرف ده ${Math.round(p.error * 100)}%</div>` +
+                    (p.confused_with?.length ? `<div class="gp-line">بيتلخبط مع: <b>${p.confused_with.join('، ')}</b></div>` : '') +
+                    (p.note ? `<div class="gp-line"><i class="fa-regular fa-lightbulb"></i> ${p.note}</div>` : '') +
+                    `<div class="gp-line">المطلوب: جولتين (${target} عينة) بإضاءة أو مسافة مختلفة كل مرة</div>`;
+            }
+        }
 
         const samplesProgress = document.getElementById('guide-samples-progress');
         if (samplesProgress) samplesProgress.innerText = `${count} / ${target} عينة`;
@@ -646,10 +752,15 @@ class AsharaCollectorEngine {
             const isActive = idx === this.currentLetterIndex;
             const count = this.contributorCounts[l] || 0;
 
-            btn.className = `letter-chip-btn ${isActive ? 'active' : ''}`;
+            const p = this._letterPriority(l);
+            const lv = p ? ((this.priority.levels || {})[p.level] || { color: 'amber', label: '' }) : null;
+            const done = count >= this._targetFor(l);
+            btn.className = `letter-chip-btn ${isActive ? 'active' : ''} ${done ? 'done' : ''}`;
+            if (p) btn.title = `${lv.label} — الموديل بيغلط ${Math.round(p.error * 100)}%`;
             btn.innerHTML = `
+                ${p ? `<span class="chip-dot lvl-${lv.color}"></span>` : ''}
                 <span class="letter-chip-char">${l}</span>
-                <span class="letter-chip-count">${count}</span>
+                <span class="letter-chip-count">${count}/${this._targetFor(l)}</span>
             `;
 
             btn.addEventListener('click', () => this.setLetter(idx));
@@ -664,7 +775,7 @@ class AsharaCollectorEngine {
         this.config.LETTERS.forEach(l => {
             const c = this.contributorCounts[l] || 0;
             total += c;
-            if (c >= this.config.TARGET_PER_LETTER) {
+            if (c >= this._targetFor(l)) {
                 completedLetters++;
             }
         });

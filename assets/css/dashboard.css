@@ -551,3 +551,30 @@
 @media (max-width: 900px) {
     .model-grid { grid-template-columns: 1fr; }
 }
+/* ── Needed letters (phase 2) on the dashboard ───────────────────────── */
+.section-sub { color: var(--text-muted); font-size: 0.88rem; margin-top: 2px; }
+.needed-table { display: flex; flex-direction: column; gap: 8px; }
+.nt-row {
+    display: grid; grid-template-columns: 52px minmax(0, 1fr) 220px; align-items: center; gap: 14px;
+    background: var(--bg-color);
+    border: 1px solid var(--card-border);
+    border-inline-start: 4px solid;
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+}
+.nt-row.lvl-danger { border-inline-start-color: var(--danger); }
+.nt-row.lvl-amber { border-inline-start-color: var(--amber); }
+.nt-row.lvl-purple { border-inline-start-color: var(--purple); }
+.nt-char { font-size: 1.7rem; font-weight: 700; text-align: center; }
+.nt-info { font-size: 0.88rem; min-width: 0; }
+.nt-level { font-weight: 700; margin-inline-end: 6px; }
+.nt-row.lvl-danger .nt-level { color: var(--danger-text); }
+.nt-row.lvl-amber .nt-level { color: var(--amber-text); }
+.nt-row.lvl-purple .nt-level { color: var(--purple-text); }
+.nt-note { color: var(--text-muted); font-size: 0.8rem; margin-top: 2px; }
+.nt-count { font-size: 0.85rem; margin-bottom: 6px; color: var(--text-muted); }
+.nt-count b { color: var(--text-main); font-size: 1.05rem; }
+@media (max-width: 760px) {
+    .nt-row { grid-template-columns: 44px minmax(0, 1fr); }
+    .nt-progress { grid-column: 1 / -1; }
+}

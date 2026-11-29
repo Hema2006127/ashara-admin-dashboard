@@ -108,6 +108,9 @@
                         <span class="guide-badge status-empty" id="guide-status-tag">لم يبدأ ❌</span>
                     </div>
 
+                    <!-- Why this letter is needed (from assets/data/letter-priority.json) -->
+                    <div class="guide-priority" id="guide-priority" hidden></div>
+
                     <!-- Reference Hand Image -->
                     <div class="guide-image-container">
                         <img id="guide-reference-img" class="guide-image" src="assets/images/letters/0.png" alt="صورة الإشارة المرجعية">
@@ -200,13 +203,25 @@
                 </section>
             </div>
 
+            <!-- Needed letters for the current collection phase -->
+            <section class="needed-panel" id="needed-panel" hidden>
+                <div class="needed-head">
+                    <div>
+                        <h3><i class="fa-solid fa-bullseye"></i> <span id="needed-title">الحروف المطلوبة</span></h3>
+                        <p id="needed-sub"></p>
+                    </div>
+                    <button class="btn btn-primary" id="needed-next-btn"><i class="fa-solid fa-forward"></i> الحرف المطلوب التالي</button>
+                </div>
+                <div class="needed-list" id="needed-list"></div>
+            </section>
+
             <!-- Bottom Quick Letters Carousel Selector -->
             <div class="letters-quick-bar">
                 <div class="letters-quick-header">
                     <h3 style="font-size: 1rem; font-weight: 700;">
                         <i class="fa-solid fa-arrow-pointer"></i> اختر الحرف مباشرة من شبكة الـ 31 إشارة:
                     </h3>
-                    <span style="font-size: 0.8rem; color: var(--text-muted);">الأرقام تمثل عيناتك المسجلة لكل حرف</span>
+                    <span style="font-size: 0.8rem; color: var(--text-muted);">الأرقام = عيناتك في المرحلة الحالية · النقطة الملونة = حرف مطلوب</span>
                 </div>
                 <div id="letters-chips-scroll" class="letters-chips-scroll"></div>
             </div>

@@ -63,7 +63,8 @@ class AsharaDashboardEngine {
         if (liveText) liveText.innerText = 'جاري التحديث...';
 
         try {
-            const rows = await this.db.fetchLetterSamples();
+            // Names starting with "__" are test/health-check rounds, not real contributors
+            const rows = (await this.db.fetchLetterSamples()).filter(r => !String(r.contributor || '').startsWith('__'));
             this.cachedRows = rows;
             this.renderDashboard(rows);
 

@@ -1,0 +1,27 @@
+{
+  "phase": 2,
+  "phase_name": "المرحلة 2: ناس جديدة",
+  "phase_start": "2026-11-28T22:00:00Z",
+  "phase_start_label": "29/11/2026",
+  "updated": "2026-11-29",
+  "source": "خطأ الموديل مع أشخاص ما شافهمش قبل كده (تقسيم حسب الشخص، بعد تطبيع نقط الإيد)",
+  "goal_new_people": 12,
+  "rounds": { "default": 1, "priority": 2 },
+  "levels": {
+    "urgent": { "label": "مطلوب جداً", "color": "danger" },
+    "high": { "label": "مطلوب", "color": "amber" },
+    "medium": { "label": "محتاج تحسين", "color": "purple" }
+  },
+  "letters": {
+    "ال": { "level": "urgent", "error": 0.77, "confused_with": ["ا", "ل"], "note": "إشارة حركة: سجّل الألف وبعدها اللام بانسيابية في نفس الجولة" },
+    "ذ": { "level": "urgent", "error": 0.71, "confused_with": ["ج", "د", "و"], "note": "وضّح رفعة طرف السبابة اللي بتفرقها عن الدال" },
+    "د": { "level": "urgent", "error": 0.40, "confused_with": ["ر", "ذ"], "note": "خلي السبابة والإبهام متوازيين وواضحين للكاميرا" },
+    "ف": { "level": "high", "error": 0.28, "confused_with": ["ق", "ص"], "note": "الحلقة بين السبابة والإبهام لازم تبان مقفولة" },
+    "ر": { "level": "high", "error": 0.26, "confused_with": ["د", "ز"], "note": "انحناءة السبابة لتحت تبقى واضحة" },
+    "ز": { "level": "high", "error": 0.24, "confused_with": ["ر", "ذ"], "note": "الإبهام يلمس نص السبابة بوضوح" },
+    "ج": { "level": "high", "error": 0.23, "confused_with": ["ح"], "note": "القوس النص دائري يبان من الجنب" },
+    "ل": { "level": "medium", "error": 0.19, "confused_with": ["ال"], "note": "زاوية قائمة واضحة بين الإبهام والسبابة" },
+    "ح": { "level": "medium", "error": 0.16, "confused_with": ["خ", "ج"], "note": "" },
+    "ظ": { "level": "medium", "error": 0.16, "confused_with": ["ط"], "note": "ارفع الوسطى بوضوح عشان تفرق عن الطاء" }
+  }
+}

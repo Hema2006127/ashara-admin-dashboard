@@ -164,6 +164,32 @@
                 </div>
             </div>
 
+            <!-- Phase 2: needed letters (assets/data/letter-priority.json + new Supabase rows) -->
+            <section id="needed-section" class="model-section" hidden>
+                <div class="model-section-head">
+                    <div>
+                        <h3><i class="fa-solid fa-bullseye"></i> <span id="phase-title">الحروف المطلوبة</span></h3>
+                        <p class="section-sub" id="phase-sub"></p>
+                    </div>
+                    <a href="collector.html" class="btn btn-primary"><i class="fa-solid fa-camera"></i> سجّل الحروف المطلوبة</a>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fa-solid fa-user-plus"></i></div>
+                        <div class="stat-info"><div class="stat-val" id="phase-people">0</div><div class="stat-label">أشخاص سجلوا في المرحلة دي</div></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fa-solid fa-layer-group"></i></div>
+                        <div class="stat-info"><div class="stat-val" id="phase-samples">0</div><div class="stat-label">عينات جديدة</div></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon amber"><i class="fa-solid fa-flag-checkered"></i></div>
+                        <div class="stat-info"><div class="stat-val" id="phase-done">0</div><div class="stat-label">حروف مطلوبة وصلت للهدف</div></div>
+                    </div>
+                </div>
+                <div class="needed-table" id="needed-table"></div>
+            </section>
+
             <!-- Model accuracy + access log -->
             <section id="model-section" class="model-section">
                 <div class="model-section-head">
