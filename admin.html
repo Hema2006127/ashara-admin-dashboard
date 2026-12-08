@@ -73,6 +73,40 @@
                     </div>
                 </header>
 
+                <nav class="admin-tabs" role="tablist">
+                    <button class="admin-tab active" data-tab="testers"><i class="fa-solid fa-users"></i> أعضاء اختبار الموديل</button>
+                    <button class="admin-tab" data-tab="review"><i class="fa-solid fa-scale-balanced"></i> مراجعة الجولات <span class="tab-badge" id="review-badge" hidden>0</span></button>
+                    <button class="admin-tab" data-tab="quality"><i class="fa-solid fa-user-check"></i> جودة كل شخص</button>
+                </nav>
+
+                <!-- ── Tab: round review ─────────────────────────────── -->
+                <div id="tab-review" class="admin-tab-body" hidden>
+                    <section class="panel">
+                        <div class="list-head">
+                            <div>
+                                <h3><i class="fa-solid fa-scale-balanced"></i> جولات الموديل شاف فيها حرف تاني</h3>
+                                <p class="muted small">الشخص قال إنها صح وبعتها للمراجعة. مش بتدخل التدريب غير لما تقبلها.</p>
+                            </div>
+                            <div class="review-filter">
+                                <button class="chip active" data-status="pending">مستنية</button>
+                                <button class="chip" data-status="approved">اتقبلت</button>
+                                <button class="chip" data-status="rejected">اترفضت</button>
+                            </div>
+                        </div>
+                        <div id="review-list" class="review-list"><div class="empty">جاري التحميل...</div></div>
+                    </section>
+                </div>
+
+                <!-- ── Tab: quality per person ───────────────────────── -->
+                <div id="tab-quality" class="admin-tab-body" hidden>
+                    <section class="panel">
+                        <h3><i class="fa-solid fa-user-check"></i> جودة الداتا لكل شخص</h3>
+                        <p class="muted small">من ساعة ما برنامج «جامع إشارة» بقى يفحص كل جولة بالموديل. «اختلاف» = الموديل شاف حرف تاني في الجولة.</p>
+                        <div id="quality-list" class="quality-list"><div class="empty">جاري التحميل...</div></div>
+                    </section>
+                </div>
+
+                <div id="tab-testers" class="admin-tab-body">
                 <div class="admin-stats">
                     <div class="a-stat"><div class="v" id="st-total">0</div><div class="l">عضو مسجّل</div></div>
                     <div class="a-stat"><div class="v green" id="st-active">0</div><div class="l">مسموح لهم</div></div>
@@ -126,6 +160,7 @@
                         <div class="empty"><i class="fa-solid fa-spinner fa-spin"></i> جاري التحميل...</div>
                     </div>
                 </section>
+                </div>
             </section>
         </main>
     </div>
@@ -154,6 +189,7 @@
 
     <script src="assets/js/config.js"></script>
     <script src="assets/js/admin.js"></script>
+    <script src="assets/js/admin-review.js"></script>
 </body>
 
 </html>
