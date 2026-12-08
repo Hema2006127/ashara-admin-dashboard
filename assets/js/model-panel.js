@@ -45,6 +45,30 @@
         }
     }
 
+    async function loadHistory() {
+        let h;
+        try { h = await (await fetch('assets/data/model-history.json', { cache: 'no-cache' })).json(); }
+        catch { return; }
+        $('history-card').hidden = false;
+        $('history-methods').innerHTML = Object.entries(h.methods).map(([k, m]) =>
+            `<div class="method m-${k}"><b>${esc(m.label)}</b><span>${esc(m.explain)}</span></div>`).join('');
+        const day = d => new Date(d).toLocaleDateString('ar-EG-u-nu-latn', { dateStyle: 'medium' });
+        $('history-list').innerHTML = [...h.models].reverse().map(m => {
+            const main = m.results[0];
+            return `<div class="h-row${m.current ? ' current' : ''}">
+                <div class="h-date">${day(m.date)}${m.current ? '<span class="h-badge">الحالي</span>' : ''}</div>
+                <div class="h-main">
+                    <div class="h-title">${esc(m.name)} <span class="h-meta">· ${esc(m.data)}${m.samples ? ` · ${Number(m.samples).toLocaleString('en')} عينة` : ''}${m.people ? ` · ${m.people} شخص` : ''} · ${m.classes} حرف</span></div>
+                    <div class="h-results">${m.results.map(r =>
+                        `<span class="h-res m-${r.method}" title="${esc(h.methods[r.method].explain)}">
+                            <b>${(r.accuracy * 100).toFixed(1)}%</b> ${esc(r.note)} <i>${esc(h.methods[r.method].label)}</i></span>`).join('')}</div>
+                    ${m.notes ? `<div class="h-notes">${esc(m.notes)}</div>` : ''}
+                </div>
+                <div class="h-big m-${main.method}"><b>${(main.accuracy * 100).toFixed(1)}%</b><span>${esc(h.methods[main.method].label)}</span></div>
+            </div>`;
+        }).join('');
+    }
+
     function renderLetterErrors(info) {
         const rows = info.per_letter || [];
         if (!rows.length) return;
@@ -164,6 +188,7 @@
     document.addEventListener('DOMContentLoaded', () => {
         loadNeededLetters();
         loadModelInfo();
+        loadHistory();
         loadAccessLog();
         const refresh = $('btn-refresh-data');
         if (refresh) refresh.addEventListener('click', loadAccessLog);
