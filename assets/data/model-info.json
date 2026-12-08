@@ -34,8 +34,305 @@
     "و",
     "ي"
   ],
-  "val_accuracy": 0.9286483161617715,
-  "test_accuracy": 0.9328719723183391,
-  "trained_at": "2026-11-01T16:37:59.460088+00:00",
-  "training_data": "صور ArASL + 30,400 عينة جمعها الفريق بالكاميرا"
+  "val_accuracy": 0.8144943820224719,
+  "unseen_people_accuracy": 0.7553591160220995,
+  "normalize": true,
+  "test_accuracy": 0.7553591160220995,
+  "trained_at": "2026-12-08T18:45:15.024168+00:00",
+  "training_data": "صور ArASL + عينات الفريق (القديمة والجديدة) بالكاميرا",
+  "per_letter": [
+    {
+      "letter": "ذ",
+      "acc": 0.026,
+      "n": 500,
+      "confused_with": [
+        "ج",
+        "ز"
+      ]
+    },
+    {
+      "letter": "د",
+      "acc": 0.394,
+      "n": 500,
+      "confused_with": [
+        "ر",
+        "ج"
+      ]
+    },
+    {
+      "letter": "ق",
+      "acc": 0.56,
+      "n": 150,
+      "confused_with": [
+        "ج",
+        "ه"
+      ]
+    },
+    {
+      "letter": "ع",
+      "acc": 0.62,
+      "n": 150,
+      "confused_with": [
+        "و",
+        "ذ"
+      ]
+    },
+    {
+      "letter": "ب",
+      "acc": 0.624,
+      "n": 250,
+      "confused_with": [
+        "لا",
+        "ا"
+      ]
+    },
+    {
+      "letter": "ل",
+      "acc": 0.634,
+      "n": 500,
+      "confused_with": [
+        "ال",
+        "ي"
+      ]
+    },
+    {
+      "letter": "ر",
+      "acc": 0.635,
+      "n": 400,
+      "confused_with": [
+        "ذ",
+        "ز"
+      ]
+    },
+    {
+      "letter": "ال",
+      "acc": 0.64,
+      "n": 650,
+      "confused_with": [
+        "ا"
+      ]
+    },
+    {
+      "letter": "و",
+      "acc": 0.6667,
+      "n": 150,
+      "confused_with": [
+        "ف"
+      ]
+    },
+    {
+      "letter": "ص",
+      "acc": 0.6867,
+      "n": 150,
+      "confused_with": [
+        "ض"
+      ]
+    },
+    {
+      "letter": "ت",
+      "acc": 0.7,
+      "n": 200,
+      "confused_with": [
+        "ة"
+      ]
+    },
+    {
+      "letter": "ظ",
+      "acc": 0.7338,
+      "n": 650,
+      "confused_with": [
+        "ط",
+        "د"
+      ]
+    },
+    {
+      "letter": "ا",
+      "acc": 0.7486,
+      "n": 350,
+      "confused_with": [
+        "ال"
+      ]
+    },
+    {
+      "letter": "ح",
+      "acc": 0.858,
+      "n": 500,
+      "confused_with": [
+        "خ",
+        "ذ"
+      ]
+    },
+    {
+      "letter": "ف",
+      "acc": 0.8667,
+      "n": 450,
+      "confused_with": [
+        "ص"
+      ]
+    },
+    {
+      "letter": "ج",
+      "acc": 0.898,
+      "n": 500,
+      "confused_with": [
+        "ذ",
+        "ه"
+      ]
+    },
+    {
+      "letter": "ز",
+      "acc": 0.9575,
+      "n": 400,
+      "confused_with": [
+        "د",
+        "ذ"
+      ]
+    },
+    {
+      "letter": "خ",
+      "acc": 0.96,
+      "n": 150,
+      "confused_with": [
+        "ح"
+      ]
+    },
+    {
+      "letter": "ط",
+      "acc": 0.9725,
+      "n": 400,
+      "confused_with": [
+        "ذ",
+        "ة"
+      ]
+    },
+    {
+      "letter": "غ",
+      "acc": 0.9733,
+      "n": 150,
+      "confused_with": [
+        "ع",
+        "خ"
+      ]
+    },
+    {
+      "letter": "ث",
+      "acc": 0.99,
+      "n": 200,
+      "confused_with": [
+        "ش",
+        "ت"
+      ]
+    },
+    {
+      "letter": "ي",
+      "acc": 0.99,
+      "n": 200,
+      "confused_with": [
+        "ض"
+      ]
+    },
+    {
+      "letter": "س",
+      "acc": 0.9933,
+      "n": 150,
+      "confused_with": [
+        "ض"
+      ]
+    },
+    {
+      "letter": "ه",
+      "acc": 0.996,
+      "n": 250,
+      "confused_with": [
+        "ق"
+      ]
+    },
+    {
+      "letter": "ة",
+      "acc": 1.0,
+      "n": 150,
+      "confused_with": []
+    },
+    {
+      "letter": "ش",
+      "acc": 1.0,
+      "n": 100,
+      "confused_with": []
+    },
+    {
+      "letter": "ض",
+      "acc": 1.0,
+      "n": 150,
+      "confused_with": []
+    },
+    {
+      "letter": "ك",
+      "acc": 1.0,
+      "n": 200,
+      "confused_with": []
+    },
+    {
+      "letter": "لا",
+      "acc": 1.0,
+      "n": 150,
+      "confused_with": []
+    },
+    {
+      "letter": "م",
+      "acc": 1.0,
+      "n": 200,
+      "confused_with": []
+    },
+    {
+      "letter": "ن",
+      "acc": 1.0,
+      "n": 150,
+      "confused_with": []
+    }
+  ],
+  "confusions": [
+    {
+      "true": "ذ",
+      "pred": "ج",
+      "count": 299
+    },
+    {
+      "true": "ال",
+      "pred": "ا",
+      "count": 234
+    },
+    {
+      "true": "ل",
+      "pred": "ال",
+      "count": 181
+    },
+    {
+      "true": "ظ",
+      "pred": "ط",
+      "count": 149
+    },
+    {
+      "true": "د",
+      "pred": "ر",
+      "count": 101
+    },
+    {
+      "true": "ذ",
+      "pred": "ز",
+      "count": 100
+    },
+    {
+      "true": "ر",
+      "pred": "ذ",
+      "count": 96
+    },
+    {
+      "true": "ا",
+      "pred": "ال",
+      "count": 88
+    }
+  ],
+  "test_people": 3,
+  "samples": 61856,
+  "people": 19
 }
