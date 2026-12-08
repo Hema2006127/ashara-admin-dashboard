@@ -202,7 +202,7 @@
                         <div class="stat-icon green"><i class="fa-solid fa-bullseye"></i></div>
                         <div class="stat-info">
                             <div class="stat-val" id="model-test-acc">—</div>
-                            <div class="stat-label">دقة الموديل (Test)</div>
+                            <div class="stat-label" id="model-test-label">الدقة مع ناس جداد</div>
                         </div>
                     </div>
                     <div class="stat-card">
@@ -216,7 +216,7 @@
                         <div class="stat-icon amber"><i class="fa-solid fa-font"></i></div>
                         <div class="stat-info">
                             <div class="stat-val" id="model-classes">—</div>
-                            <div class="stat-label">عدد الحروف</div>
+                            <div class="stat-label" id="model-classes-label">عدد الحروف</div>
                         </div>
                     </div>
                     <div class="stat-card">
@@ -249,6 +249,16 @@
                             <p class="muted">جاري التحميل...</p>
                         </div>
                     </div>
+                </div>
+
+                <!-- Per-letter error on people the model never saw -->
+                <div class="chart-card" id="letter-errors-card" style="margin-top: 20px;" hidden>
+                    <div class="chart-header">
+                        <h3><i class="fa-solid fa-spell-check" style="color: var(--danger);"></i> نسبة خطأ كل حرف</h3>
+                        <span class="muted small" id="letter-errors-sub"></span>
+                    </div>
+                    <div class="letter-errors" id="letter-errors"></div>
+                    <div class="top-confusions" id="top-confusions"></div>
                 </div>
 
                 <div class="chart-card" style="margin-top: 20px;">

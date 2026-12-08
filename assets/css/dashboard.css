@@ -578,3 +578,25 @@
     .nt-row { grid-template-columns: 44px minmax(0, 1fr); }
     .nt-progress { grid-column: 1 / -1; }
 }
+/* ── Per-letter error (people the model never saw) ───────────────────── */
+.letter-errors { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.le-cell {
+    background: var(--bg-color);
+    border: 1px solid var(--card-border);
+    border-top: 4px solid;
+    border-radius: var(--radius-md);
+    padding: 8px 10px;
+    display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 8px;
+}
+.le-char { font-size: 1.5rem; font-weight: 700; grid-row: span 2; }
+.le-err { font-weight: 700; font-size: 1.05rem; text-align: left; direction: ltr; }
+.le-bar { height: 6px; border-radius: var(--radius-full); background: rgba(var(--ink-rgb), 0.07); overflow: hidden; }
+.le-bar > span { display: block; height: 100%; border-radius: inherit; }
+.le-conf { grid-column: 1 / -1; font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.le-bad { border-top-color: var(--danger); }  .le-bad .le-err { color: var(--danger-text); }  .le-bad .le-bar > span { background: var(--danger); }
+.le-warn { border-top-color: var(--amber); }  .le-warn .le-err { color: var(--amber-text); }  .le-warn .le-bar > span { background: var(--amber); }
+.le-mid { border-top-color: var(--purple); }  .le-mid .le-err { color: var(--purple-text); }  .le-mid .le-bar > span { background: var(--purple); }
+.le-good { border-top-color: var(--emerald); } .le-good .le-err { color: var(--emerald-text); } .le-good .le-bar > span { background: var(--emerald); }
+.top-confusions { margin-top: 14px; font-size: 0.88rem; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.top-confusions span { background: rgba(var(--danger-rgb), 0.08); border-radius: var(--radius-full); padding: 2px 10px; }
+.muted.small { color: var(--text-muted); font-size: 0.82rem; }

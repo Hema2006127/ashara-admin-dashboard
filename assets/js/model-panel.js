@@ -27,9 +27,42 @@
 
             $('model-data').textContent = info.training_data || '—';
             $('model-letters').innerHTML = (info.labels || []).map(l => `<span>${esc(l)}</span>`).join('');
+
+            // Real accuracy (people the model never saw) when the training app measured it
+            if (info.unseen_people_accuracy != null) {
+                $('model-test-acc').textContent = pct(info.unseen_people_accuracy);
+                $('model-test-label').textContent = 'الدقة مع ناس جداد';
+                if (info.samples) {
+                    $('model-classes').textContent = Number(info.samples).toLocaleString('en');
+                    $('model-classes-label').textContent = `عينة تدريب من ${info.people} شخص`;
+                }
+            } else {
+                $('model-test-label').textContent = 'دقة الموديل (Test)';
+            }
+            renderLetterErrors(info);
         } catch (e) {
             console.warn('model-info.json not available', e);
         }
+    }
+
+    function renderLetterErrors(info) {
+        const rows = info.per_letter || [];
+        if (!rows.length) return;
+        $('letter-errors-card').hidden = false;
+        $('letter-errors-sub').textContent = `على ${info.test_people || '؟'} أشخاص الموديل ما شافهمش قبل كده`;
+        const level = err => err >= 0.35 ? 'bad' : err >= 0.2 ? 'warn' : err >= 0.1 ? 'mid' : 'good';
+        $('letter-errors').innerHTML = [...rows].sort((a, b) => a.acc - b.acc).map(r => {
+            const err = 1 - r.acc;
+            return `<div class="le-cell le-${level(err)}" title="${esc(r.confused_with?.length ? 'بيتلخبط مع ' + r.confused_with.join('، ') : '')}">
+                <span class="le-char">${esc(r.letter)}</span>
+                <span class="le-err">${Math.round(err * 100)}%</span>
+                <span class="le-bar"><span style="width:${Math.min(100, err * 100)}%"></span></span>
+                <span class="le-conf">${r.confused_with?.length ? '↔ ' + r.confused_with.map(esc).join(' ') : '✓'}</span>
+            </div>`;
+        }).join('');
+        $('top-confusions').innerHTML = (info.confusions || []).length
+            ? '<b>أكتر لخبطة:</b> ' + info.confusions.slice(0, 6).map(c => `<span>${esc(c.true)} ← اتقرت ${esc(c.pred)}</span>`).join('')
+            : '';
     }
 
     async function loadAccessLog() {
