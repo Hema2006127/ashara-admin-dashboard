@@ -1,9 +1,9 @@
 {
-  "phase": 2,
-  "phase_name": "المرحلة 2: ناس جديدة",
-  "phase_start": "2026-11-28T22:00:00Z",
-  "phase_start_label": "29/11/2026",
-  "updated": "2026-11-29",
+  "phase": 3,
+  "phase_name": "المرحلة 3: كل الحروف من كل الناس",
+  "phase_start": "2026-12-08T22:00:00Z",
+  "phase_start_label": "9/12/2026",
+  "updated": "2026-12-09",
   "source": "خطأ الموديل مع أشخاص ما شافهمش قبل كده (تقسيم حسب الشخص، بعد تطبيع نقط الإيد)",
   "goal_new_people": 12,
   "rounds": {
@@ -115,5 +115,65 @@
     }
   },
   "goal_new_people_total": 30,
-  "download_url": "https://drive.google.com/drive/folders/1rGRC3rCXf2sfzrEZIQM8aKJyp4TcV7U6?usp=drive_link"
+  "download_url": "https://drive.google.com/drive/folders/1rGRC3rCXf2sfzrEZIQM8aKJyp4TcV7U6?usp=drive_link",
+  "parts": [
+    {
+      "name": "الجزء 1 (ا ← د)",
+      "letters": [
+        "ا",
+        "ب",
+        "ت",
+        "ث",
+        "ج",
+        "ح",
+        "خ",
+        "د"
+      ]
+    },
+    {
+      "name": "الجزء 2 (ذ ← ط)",
+      "letters": [
+        "ذ",
+        "ر",
+        "ز",
+        "س",
+        "ش",
+        "ص",
+        "ض",
+        "ط"
+      ]
+    },
+    {
+      "name": "الجزء 3 (ظ ← م)",
+      "letters": [
+        "ظ",
+        "ع",
+        "غ",
+        "ف",
+        "ق",
+        "ك",
+        "ل",
+        "م"
+      ]
+    },
+    {
+      "name": "الجزء 4 (ن ← لا)",
+      "letters": [
+        "ن",
+        "ه",
+        "و",
+        "ي",
+        "ة",
+        "ال",
+        "لا"
+      ]
+    }
+  ],
+  "previous_phases": [
+    {
+      "phase": 2,
+      "name": "المرحلة 2: ناس جديدة",
+      "start": "2026-11-28T22:00:00Z"
+    }
+  ]
 }
