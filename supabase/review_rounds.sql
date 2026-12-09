@@ -25,7 +25,9 @@ language plpgsql security definer set search_path = public as $$
 begin
     perform _admin_check(p_token);
     return query
-        select s.id, s.contributor, s.letter, s.created_at, s.sample_count, s.check_top, s.check_match, s.review_status,
+        -- explicit casts: the real table has letter VARCHAR(10), and RETURN QUERY needs exact types
+        select s.id::uuid, s.contributor::text, s.letter::text, s.created_at::timestamptz, s.sample_count::int,
+               s.check_top::text, s.check_match::real, s.review_status::text,
                (select jsonb_agg(e) from (select e from jsonb_array_elements(s.samples::jsonb) e limit 3) t)
           from letter_samples s
          where s.review_status = p_status

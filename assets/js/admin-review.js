@@ -149,6 +149,7 @@
         document.querySelectorAll('.admin-tab-body').forEach(s => { s.hidden = s.id !== 'tab-' + name; });
         if (name === 'review') loadReview();
         if (name === 'quality') loadQuality();
+        document.dispatchEvent(new CustomEvent('admin-tab', { detail: name }));
     }
 
     document.querySelectorAll('.admin-tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));

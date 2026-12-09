@@ -77,6 +77,7 @@
                     <button class="admin-tab active" data-tab="testers"><i class="fa-solid fa-users"></i> أعضاء اختبار الموديل</button>
                     <button class="admin-tab" data-tab="review"><i class="fa-solid fa-scale-balanced"></i> مراجعة الجولات <span class="tab-badge" id="review-badge" hidden>0</span></button>
                     <button class="admin-tab" data-tab="quality"><i class="fa-solid fa-user-check"></i> جودة كل شخص</button>
+                    <button class="admin-tab" data-tab="people"><i class="fa-solid fa-user-plus"></i> الناس الجديدة</button>
                 </nav>
 
                 <!-- ── Tab: round review ─────────────────────────────── -->
@@ -103,6 +104,32 @@
                         <h3><i class="fa-solid fa-user-check"></i> جودة الداتا لكل شخص</h3>
                         <p class="muted small">من ساعة ما برنامج «جامع إشارة» بقى يفحص كل جولة بالموديل. «اختلاف» = الموديل شاف حرف تاني في الجولة.</p>
                         <div id="quality-list" class="quality-list"><div class="empty">جاري التحميل...</div></div>
+                    </section>
+                </div>
+
+                <!-- ── Tab: new people in a phase ─────────────────────── -->
+                <div id="tab-people" class="admin-tab-body" hidden>
+                    <section class="panel">
+                        <div class="list-head">
+                            <div>
+                                <h3><i class="fa-solid fa-user-plus"></i> مين سجّل في المرحلة، ووصل لفين</h3>
+                                <p class="muted small">«جديد» = أول جولة ليه في حياته كانت بعد بداية المرحلة. الجولات المرفوضة مش بتتحسب.</p>
+                            </div>
+                            <div class="people-filter">
+                                <label class="muted small" for="people-since">من يوم</label>
+                                <input type="date" id="people-since">
+                                <button class="chip active" data-who="new">الجداد بس</button>
+                                <button class="chip" data-who="all">الكل</button>
+                            </div>
+                        </div>
+                        <div id="people-summary" class="people-summary"></div>
+                        <p class="muted small people-legend">
+                            <span class="pl-cell full">ب<small>1</small></span> خلّص الحرف
+                            <span class="pl-cell part">ب<small>1</small></span> بدأه ومكمّلش
+                            <span class="pl-cell none">ب<small></small></span> ما سجّلهوش
+                            <span class="pl-cell none need">ب<small></small></span> إطار أحمر = حرف مطلوب (جولتين) · الرقم = عدد الجولات
+                        </p>
+                        <div id="people-list" class="people-list"><div class="empty">جاري التحميل...</div></div>
                     </section>
                 </div>
 
@@ -190,6 +217,7 @@
     <script src="assets/js/config.js"></script>
     <script src="assets/js/admin.js"></script>
     <script src="assets/js/admin-review.js"></script>
+    <script src="assets/js/admin-people.js"></script>
 </body>
 
 </html>
