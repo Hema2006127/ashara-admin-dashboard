@@ -13,8 +13,16 @@
     const GOOD = new Set(['ok', 'approved']);
 
     let site = null;                         // word-phase.json (the current phase)
+    let latest = null;                       // newest team-app version (team-app.json)
     let phase = null, rows = null;
     let sortKey = 'clips', sortDir = -1;
+    let person = null;                       // key of the person shown in the profile
+    const fmtDay = d => new Date(d + 'T12:00:00Z').toLocaleDateString('ar-EG-u-nu-latn', { ...tz, weekday: 'long', day: 'numeric', month: 'long' });
+    const ver = v => String(v || '').split('.').map(Number);
+    const older = (a, b) => { const x = ver(a), y = ver(b); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0); return false; };
+    const verTag = v => !v ? '' : (latest && older(v, latest)
+        ? `<span class="tag tag-warn" title="أحدث نسخة ${esc(latest)} — هتتحدّث لوحدها أول ما يفتح البرنامج">v${esc(v)} قديمة</span>`
+        : `<span class="tag tag-new">v${esc(v)}</span>`);
 
     async function get(path) {
         const r = await fetch(`${cfg.SUPABASE_URL}/rest/v1/${path}`,
@@ -37,6 +45,8 @@
             try { site = await (await fetch('assets/data/word-phase.json', { cache: 'no-cache' })).json(); }
             catch { site = {}; }
         }
+        try { latest = (await (await fetch('assets/data/team-app.json', { cache: 'no-cache' })).json()).version || null; }
+        catch { latest = null; }
         let phases = new Set(site.phase != null ? [Number(site.phase)] : []);
         try { (await get('word_clips?select=phase&limit=5000')).forEach(r => r.phase != null && phases.add(Number(r.phase))); }
         catch { }
@@ -67,7 +77,7 @@
         try {
             await init();
             rows = phase == null ? [] : (await getAll(
-                `word_clips?select=id,created_at,contributor,sign_id,word,phase,review_status&phase=eq.${phase}&order=created_at.asc`))
+                `word_clips?select=id,created_at,contributor,sign_id,word,phase,review_status,app_version&phase=eq.${phase}&order=created_at.asc`))
                 .filter(r => !String(r.contributor || '').startsWith('__'));
         } catch (e) {
             const msg = e.message === 'setup'
@@ -94,13 +104,17 @@
         const people = {}, words = {};
         for (const r of rows) {
             const key = String(r.contributor).trim().toLowerCase();
-            const p = people[key] ||= { name: String(r.contributor).trim(), clips: 0, deleted: 0, rejected: 0, perWord: {}, first: null, last: null };
+            const p = people[key] ||= { key, name: String(r.contributor).trim(), clips: 0, deleted: 0, rejected: 0, perWord: {}, first: null, last: null, version: null, days: {} };
+            if (r.app_version) p.version = r.app_version;          // rows are oldest → newest: ends on the latest
             if (r.review_status === 'deleted') { p.deleted++; continue; }
             if (r.review_status === 'rejected') { p.rejected++; continue; }
             p.clips++;
             p.perWord[r.sign_id] = (p.perWord[r.sign_id] || 0) + 1;
             if (!p.first || r.created_at < p.first) p.first = r.created_at;
             if (!p.last || r.created_at > p.last) p.last = r.created_at;
+            const day = new Date(r.created_at).toLocaleDateString('en-CA', tz);
+            const dd = p.days[day] ||= { n: 0, from: r.created_at, to: r.created_at };
+            dd.n++; dd.to = r.created_at;
             const w = words[r.sign_id] ||= { clips: 0, people: new Set() };
             w.clips++; w.people.add(key);
         }
@@ -128,6 +142,71 @@
             <div class="ps-card"><b>${deleted}</b><span>تسجيل مسحه صاحبه</span></div>`;
         renderPeople(people, m, ids.length);
         renderWords(words, m);
+        renderProfile(people, m);
+    }
+
+    // ── One person's profile: every word, per part ─────────────────────────
+    function renderProfile(people, m) {
+        const sel = $('aw-person'), box = $('aw-profile');
+        const list = [...people].sort((a, b) => b.clips - a.clips || a.name.localeCompare(b.name));
+        if (!list.length) {
+            sel.innerHTML = '';
+            box.innerHTML = '<div class="empty">لسه محدش سجّل كلمات في المرحلة دي.</div>';
+            return;
+        }
+        if (!person || !list.some(p => p.key === person)) person = list[0].key;
+        sel.innerHTML = list.map(p => `<option value="${esc(p.key)}">${esc(p.name)} (${p.clips})</option>`).join('');
+        sel.value = person;
+        const p = list.find(x => x.key === person);
+        const ids = Object.keys(m.words), n = ids.length;
+        const pct = n ? Math.round(p.wordsDone / n * 100) : 0;
+        const days = Object.entries(p.days).sort((a, b) => b[0].localeCompare(a[0]));
+        const fmtT = d => new Date(d).toLocaleTimeString('ar-EG-u-nu-latn', { ...tz, hour: 'numeric', minute: '2-digit' });
+        const parts = m.parts.map((pt, k) => {
+            const ws = pt.words || [];
+            const done = ws.filter(id => (p.perWord[id] || 0) >= m.reps).length;
+            const cells = ws.map(id => {
+                const c = p.perWord[id] || 0, w = m.words[id] || {};
+                const cls = c >= m.reps ? 'full' : c ? 'part' : 'none';
+                return `<span class="pl-cell aw-cell ${cls}" title="${esc(w.en || id)} · ${c}/${m.reps}">${esc(w.ar || id)}<small>${c ? `${c}/${m.reps}` : ''}</small></span>`;
+            }).join('');
+            return `<div class="aw-part">
+                <div class="aw-part-head"><b>${esc(pt.name || `الجزء ${k + 1}`)}</b>
+                    <span class="muted small">${done} / ${ws.length}${done === ws.length && ws.length ? ' ✓' : ''}</span></div>
+                <div class="aw-cells">${cells}</div>
+            </div>`;
+        }).join('');
+        box.innerHTML = `<article class="person">
+            <header class="p-head">
+                <div class="p-name">
+                    <span class="p-avatar">${esc(p.name[0].toUpperCase())}</span>
+                    <div>
+                        <b>${esc(p.name)}</b> ${verTag(p.version)}
+                        ${p.rejected ? `<span class="tag tag-bad">${p.rejected} اترفضت</span>` : ''}
+                        ${p.deleted ? `<span class="tag">${p.deleted} مسحها</span>` : ''}
+                        <div class="muted small">أول تسجيل ${esc(fmtDate(p.first))} · آخر تسجيل ${esc(fmtDate(p.last))}</div>
+                    </div>
+                </div>
+                <div class="p-nums">
+                    <div><b>${p.wordsDone}</b><span>كلمة خلصت</span></div>
+                    <div><b>${n - p.wordsDone}</b><span>فاضل</span></div>
+                    <div><b>${p.partsDone}<small> / ${m.parts.length}</small></b><span>جزء خلص</span></div>
+                    <div><b>${p.clips}</b><span>تسجيل</span></div>
+                </div>
+            </header>
+            <div class="p-bar"><i style="width:${pct}%"></i></div>
+            <p class="muted small people-legend">
+                <span class="pl-cell full">✓</span> خلّص الكلمة (${m.reps} تسجيلات)
+                <span class="pl-cell part">1</span> بدأها ومكمّلش
+                <span class="pl-cell none">&nbsp;</span> ما سجّلهاش
+            </p>
+            ${parts}
+            <details class="p-days">
+                <summary>سجّل إمتى — ${days.length} ${days.length === 1 ? 'يوم' : 'أيام'}</summary>
+                <div class="pd-row pd-head"><span>اليوم</span><span>من</span><span>لحد</span><span>تسجيلات</span><span></span></div>
+                ${days.map(([d, v]) => `<div class="pd-row"><span>${esc(fmtDay(d))}</span><span>${esc(fmtT(v.from))}</span><span>${esc(fmtT(v.to))}</span><span>${v.n}</span><span></span></div>`).join('')}
+            </details>
+        </article>`;
     }
 
     function renderPeople(people, m, nWords) {
@@ -136,7 +215,7 @@
             box.innerHTML = '<div class="empty">لسه محدش سجّل كلمات في المرحلة دي.</div>';
             return;
         }
-        const val = { clips: p => p.clips, words: p => p.wordsDone, parts: p => p.partsDone, last: p => p.last || '', first: p => p.first || '', name: p => p.name.toLowerCase(), deleted: p => p.deleted };
+        const val = { clips: p => p.clips, words: p => p.wordsDone, parts: p => p.partsDone, last: p => p.last || '', first: p => p.first || '', name: p => p.name.toLowerCase(), deleted: p => p.deleted, version: p => ver(p.version).map(x => String(x).padStart(4, '0')).join('.') };
         const sorted = [...people].sort((a, b) => {
             const x = val[sortKey](a), y = val[sortKey](b);
             return (x < y ? -1 : x > y ? 1 : 0) * sortDir;
@@ -144,17 +223,18 @@
         const th = (key, label) => `<th class="sortable${sortKey === key ? ' sorted' : ''}" data-sort="${key}">${label}${sortKey === key ? (sortDir < 0 ? ' ↓' : ' ↑') : ''}</th>`;
         box.innerHTML = `<table class="aw-table"><thead><tr>
                 ${th('name', 'الاسم')}${th('clips', 'تسجيلات')}${th('words', 'كلمات خلصت')}${th('parts', 'أجزاء خلصت')}
-                ${th('first', 'أول تسجيل')}${th('last', 'آخر تسجيل')}${th('deleted', 'مسحها')}
+                ${th('first', 'أول تسجيل')}${th('last', 'آخر تسجيل')}${th('deleted', 'مسحها')}${th('version', 'النسخة')}
             </tr></thead><tbody>${sorted.map(p => {
                 const pct = nWords ? Math.round(p.wordsDone / nWords * 100) : 0;
                 return `<tr>
-                    <td><b>${esc(p.name)}</b>${p.rejected ? ` <span class="tag tag-bad">${p.rejected} اترفضت</span>` : ''}</td>
+                    <td><a href="#aw-profile-panel" class="aw-person-link" data-person="${esc(p.key)}"><b>${esc(p.name)}</b></a>${p.rejected ? ` <span class="tag tag-bad">${p.rejected} اترفضت</span>` : ''}</td>
                     <td class="num">${p.clips}</td>
                     <td class="num">${p.wordsDone} / ${nWords}<span class="aw-mini"><i style="width:${pct}%"></i></span></td>
                     <td class="num">${p.partsDone} / ${m.parts.length}</td>
                     <td class="num">${esc(fmtDate(p.first))}</td>
                     <td class="num">${esc(fmtDate(p.last))}</td>
                     <td class="num">${p.deleted || ''}</td>
+                    <td class="num">${verTag(p.version) || '—'}</td>
                 </tr>`;
             }).join('')}</tbody></table>`;
     }
@@ -189,7 +269,20 @@
     $('aw-phase').addEventListener('change', e => { phase = e.target.value === '' ? null : Number(e.target.value); load(); });
     $('aw-refresh').addEventListener('click', load);
     $('aw-part').addEventListener('change', () => { if (rows) renderWords(stats().words, meta()); });
+    $('aw-person').addEventListener('change', e => {
+        person = e.target.value;
+        if (rows) { const { people, m } = stats(); renderProfile(people, m); }
+    });
     $('aw-people').addEventListener('click', e => {
+        const link = e.target.closest('[data-person]');
+        if (link && rows) {
+            e.preventDefault();
+            person = link.dataset.person;
+            const { people, m } = stats();
+            renderProfile(people, m);
+            $('aw-profile-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+        }
         const th = e.target.closest('th[data-sort]');
         if (!th || !rows) return;
         const key = th.dataset.sort;
