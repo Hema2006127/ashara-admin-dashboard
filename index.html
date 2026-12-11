@@ -47,6 +47,12 @@
                     <a href="admin.html"><i class="fa-solid fa-user-gear"></i> لوحة الأدمن</a>
                 </li>
                 <li class="nav-item">
+                    <a href="#needed-section"><i class="fa-solid fa-hand"></i> مرحلة الحروف</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#words-section"><i class="fa-solid fa-hands-asl-interpreting"></i> مرحلة الكلمات</a>
+                </li>
+                <li class="nav-item">
                     <a href="#model-section"><i class="fa-solid fa-shield-halved"></i> الموديل وسجل الدخول</a>
                 </li>
                 <li class="nav-item">
@@ -164,10 +170,11 @@
                 </div>
             </div>
 
-            <!-- Phase 2: needed letters (assets/data/letter-priority.json + new Supabase rows) -->
-            <section id="needed-section" class="model-section" hidden>
+            <!-- Letters phase: needed letters (assets/data/letter-priority.json + new Supabase rows) -->
+            <section id="needed-section" class="model-section stage-section" hidden>
                 <div class="model-section-head">
                     <div>
+                        <span class="stage-badge"><i class="fa-solid fa-hand"></i> مرحلة الحروف</span>
                         <h3><i class="fa-solid fa-bullseye"></i> <span id="phase-title">الحروف المطلوبة</span></h3>
                         <p class="section-sub" id="phase-sub"></p>
                     </div>
@@ -188,6 +195,45 @@
                     </div>
                 </div>
                 <div class="needed-table" id="needed-table"></div>
+            </section>
+
+            <!-- Words phase: assets/data/word-phase.json + Supabase word_clips (team app «الكلمات» tab) -->
+            <section id="words-section" class="model-section stage-section" hidden>
+                <div class="model-section-head">
+                    <div>
+                        <span class="stage-badge words"><i class="fa-solid fa-hands-asl-interpreting"></i> مرحلة الكلمات</span>
+                        <h3><i class="fa-solid fa-film"></i> <span id="wp-title">الكلمات</span></h3>
+                        <p class="section-sub" id="wp-sub"></p>
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fa-solid fa-users"></i></div>
+                        <div class="stat-info"><div class="stat-val" id="wp-people">0</div><div class="stat-label">أشخاص سجلوا كلمات</div></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fa-solid fa-video"></i></div>
+                        <div class="stat-info"><div class="stat-val" id="wp-clips">0</div><div class="stat-label">تسجيل كلمة</div></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon amber"><i class="fa-solid fa-flag-checkered"></i></div>
+                        <div class="stat-info"><div class="stat-val" id="wp-done">0</div><div class="stat-label" id="wp-done-label">كلمات وصلت للهدف</div></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="fa-solid fa-layer-group"></i></div>
+                        <div class="stat-info"><div class="stat-val" id="wp-covered">0</div><div class="stat-label">كلمات اتسجلت مرة على الأقل</div></div>
+                    </div>
+                </div>
+                <div class="wp-grid">
+                    <div class="chart-card">
+                        <div class="chart-header"><h3><i class="fa-solid fa-list-ol" style="color: var(--emerald);"></i> الأجزاء</h3></div>
+                        <div class="wp-parts" id="wp-parts"></div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header"><h3><i class="fa-solid fa-arrow-down-short-wide" style="color: var(--amber);"></i> أقل كلمات اتسجلت</h3></div>
+                        <div class="wp-fewest" id="wp-fewest"></div>
+                    </div>
+                </div>
             </section>
 
             <!-- Model accuracy + access log -->
@@ -402,6 +448,7 @@
     <script src="assets/js/supabase-client.js"></script>
     <script src="assets/js/dashboard.js"></script>
     <script src="assets/js/model-panel.js"></script>
+    <script src="assets/js/words-panel.js"></script>
 </body>
 
 </html>

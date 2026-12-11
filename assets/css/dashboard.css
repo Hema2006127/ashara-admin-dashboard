@@ -627,3 +627,27 @@
 .h-res.m-people_later, .h-big.m-people_later { border-inline-start-color: var(--purple); border-top-color: var(--purple); }
 .h-res { border-top-color: var(--card-border) !important; }
 .h-big { border-inline-start-color: var(--card-border) !important; }
+/* ── Collection stages (letters / words) ───────────────────────────────── */
+.stage-section { border-top: 3px solid var(--emerald); }
+.stage-section#words-section { border-top-color: var(--amber); }
+.stage-badge {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 700;
+    padding: 2px 10px; border-radius: var(--radius-full); margin-bottom: 6px;
+    background: rgba(var(--emerald-rgb), 0.15); color: var(--emerald-text);
+}
+.stage-badge.words { background: rgba(var(--amber-rgb), 0.18); color: var(--amber-text); }
+.wp-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+@media (max-width: 1000px) { .wp-grid { grid-template-columns: 1fr; } }
+.wp-parts { display: flex; flex-direction: column; gap: 12px; }
+.wp-part { padding: 10px 12px; border-radius: var(--radius-md); background: var(--surface-hover); }
+.wp-part.full { box-shadow: inset 0 0 0 1px rgba(var(--emerald-rgb), 0.5); }
+.wp-part-head { display: flex; justify-content: space-between; gap: 10px; font-size: 0.9rem; margin-bottom: 6px; }
+.wp-part-head span { color: var(--text-muted); font-size: 0.82rem; }
+.wp-part-words { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.wp-part-words span { font-size: 0.75rem; padding: 1px 8px; border-radius: var(--radius-full); background: var(--surface); color: var(--text-muted); border: 1px solid var(--card-border); }
+.wp-part-words span.some { background: rgba(var(--amber-rgb), 0.18); color: var(--amber-text); }
+.wp-part-words span.ok { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+.wp-fewest { display: flex; flex-direction: column; gap: 6px; }
+.wp-few-row { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; padding: 6px 10px; border-radius: var(--radius-sm); background: var(--surface-hover); font-size: 0.9rem; }
+.wp-few-row small { grid-row: 2; color: var(--text-subtle); font-size: 0.72rem; }
+.wp-few-row b { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-size: 0.8rem; color: var(--amber-text); }
