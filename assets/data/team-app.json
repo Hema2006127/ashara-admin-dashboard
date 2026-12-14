@@ -1,7 +1,7 @@
 {
-  "version": "1.5.0",
-  "url": "https://github.com/Hema2006127/ashara-admin-dashboard/releases/download/team-v1.5.0/AsharaCollector.exe",
-  "size": 153508548,
-  "sha256": "4cd427debbe1a2ef70ac79f372de302b3b41ef6d2fadefdd74b16fbbe7bc4419",
-  "notes": "ثيم غامق وفاتح (زرار فوق) + تحسينات في الشكل"
+  "version": "1.6.0",
+  "url": "https://github.com/Hema2006127/ashara-admin-dashboard/releases/download/team-v1.6.0/AsharaCollector.exe",
+  "size": 153532647,
+  "sha256": "270b020e982d8f4b194b25717ac8f516cfcd5d1898cacf56f76dbecefc8e27d6",
+  "notes": "الكلمات: البرنامج بقى يسجّل حركة جسمك وإيديك مع كل تسجيل (خلي كتافك ودراعاتك جوه المربع)."
 }
