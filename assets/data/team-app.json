@@ -1,7 +1,7 @@
 {
-  "version": "1.6.2",
-  "url": "https://github.com/Hema2006127/ashara-admin-dashboard/releases/download/team-v1.6.2/AsharaCollector.exe",
-  "size": 153560421,
-  "sha256": "c9aa37bac5ec2a02fa8b38b1d2f4902bcc7d69ca7b250b93c53c7bea0d7cc42a",
-  "notes": "الكلمات: البرنامج بقى يلقط الإيدين أحسن (لما إيد تقع بيدوّر عليها تاني)، والكتف والكوع والإيد بقوا مرسومين بوضوح: اليمين أخضر والشمال برتقالي، وفوق الكاميرا بيقولك شايف أنهي إيد."
+  "version": "1.6.3",
+  "url": "https://github.com/Hema2006127/ashara-admin-dashboard/releases/download/team-v1.6.3/AsharaCollector.exe",
+  "size": 156188217,
+  "sha256": "bd75c4fa79eed7f4f9835ba361ef42e69606999966aad04abc624865c132804b",
+  "notes": "الكلمات: 100 كلمة جديدة اتضافت (بقوا 200)، والتسجيلات القديمة محسوبة زي ما هي. رقم النسخة بقى ظاهر فوق جنب اسمك."
 }
