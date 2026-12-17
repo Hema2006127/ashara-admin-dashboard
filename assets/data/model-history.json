@@ -11,6 +11,10 @@
     "people_later": {
       "label": "ناس جداد — اتقاس بعدين",
       "explain": "الموديل القديم اتختبر بعد كده على أشخاص جداد عليه (radwa و lamar_mohammed) عشان يتقارن بالجديد بنفس الطريقة."
+    },
+    "seen": {
+      "label": "نفس الناس",
+      "explain": "الدقة على الأشخاص اللي الموديل اتدرّب على تسجيلاتهم. دايماً أعلى، ومش بتقول هيعمل إيه مع حد جديد."
     }
   },
   "models": [
@@ -51,7 +55,6 @@
       "samples": 61856,
       "people": 19,
       "classes": 31,
-      "current": true,
       "results": [
         {
           "method": "people",
@@ -80,6 +83,58 @@
         }
       ],
       "notes": "نقط الإيد بقت متطبّعة (بالنسبة للرسغ وحجم الإيد). أحسن من القديم بـ ~7 نقط على نفس الناس الجداد. الرقم بيتغير حسب مين اتشال للاختبار: على 4 مجموعات مختلفة كان المتوسط ~83٪. أضعف حروف: ذ و ال (إشارات فيها حركة) و د."
+    },
+    {
+      "date": "2026-12-17",
+      "name": "المرحلة 2: كل داتا التيم (33 شخص)",
+      "data": "صور ArASL (12,956) + داتا التيم كلها (74,850)",
+      "samples": 87806,
+      "people": 33,
+      "classes": 31,
+      "current": true,
+      "results": [
+        {
+          "method": "people",
+          "accuracy": 0.8072,
+          "note": "3 أشخاص ما شافهمش: marina · mohammed_salah · eman"
+        },
+        {
+          "method": "people",
+          "accuracy": 0.7707,
+          "note": "marina (4,600 عينة)"
+        },
+        {
+          "method": "people",
+          "accuracy": 0.7307,
+          "note": "mohammed_salah (2,250 عينة)"
+        },
+        {
+          "method": "people",
+          "accuracy": 0.8829,
+          "note": "eman (4,500 عينة)"
+        },
+        {
+          "method": "people",
+          "accuracy": 0.7766,
+          "note": "دقة Validation: waad_gamal · لجين · mohamed_menshawe · ibrahim · sohaila_hossam · omar"
+        },
+        {
+          "method": "people",
+          "accuracy": 0.808,
+          "note": "كل الـ 33 شخص، كل واحد وهو جديد على الموديل (5 مجموعات)"
+        },
+        {
+          "method": "seen",
+          "accuracy": 0.943,
+          "note": "الأشخاص اللي اتدرّب عليهم (التيم)"
+        }
+      ],
+      "target": {
+        "label": "هدف المرحلة 2",
+        "new_people": 0.9,
+        "same_people": 0.98
+      },
+      "notes": "نقط الإيد متطبّعة. من 19 لـ 33 شخص: الدقة مع ناس جداد من 75.5٪ لـ 80.7٪. أعلى خطأ: ال 70%، ذ 65%، غ 40%، ل 35%."
     }
   ]
 }

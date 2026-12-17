@@ -618,6 +618,8 @@
 .h-res { font-size: 0.78rem; background: var(--surface); border: 1px solid var(--card-border); border-inline-start: 3px solid; border-radius: var(--radius-sm); padding: 2px 8px; color: var(--text-muted); }
 .h-res b { color: var(--text-main); }
 .h-res i { font-style: normal; color: var(--text-subtle); }
+.h-target { margin-top: 6px; font-size: 0.8rem; font-weight: 700; color: var(--purple); }
+.h-res.m-seen, .h-big.m-seen { border-inline-start-color: var(--blue, #3b82f6); border-top-color: var(--blue, #3b82f6); }
 .h-notes { margin-top: 6px; font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; }
 .h-big { text-align: center; border-radius: var(--radius-md); padding: 6px; border: 1px solid var(--card-border); border-top: 4px solid; }
 .h-big b { display: block; font-size: 1.4rem; }

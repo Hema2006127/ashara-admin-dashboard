@@ -39,6 +39,14 @@
             } else {
                 $('model-test-label').textContent = 'دقة الموديل (Test)';
             }
+            // Accuracy on the people it was trained on, and the phase target (shown as a target, not a result)
+            const goal = info.target || {};
+            if (info.same_people_accuracy != null) {
+                $('model-val-acc').textContent = pct(info.same_people_accuracy);
+                $('model-val-label').textContent = 'الدقة على نفس الناس';
+            }
+            if (goal.new_people != null) $('model-test-label').textContent += ` · ${goal.label || 'الهدف'}: ${pct(goal.new_people)}`;
+            if (goal.same_people != null && info.same_people_accuracy != null) $('model-val-label').textContent += ` · ${goal.label || 'الهدف'}: ${pct(goal.same_people)}`;
             renderLetterErrors(info);
         } catch (e) {
             console.warn('model-info.json not available', e);
@@ -62,6 +70,7 @@
                     <div class="h-results">${m.results.map(r =>
                         `<span class="h-res m-${r.method}" title="${esc(h.methods[r.method].explain)}">
                             <b>${(r.accuracy * 100).toFixed(1)}%</b> ${esc(r.note)} <i>${esc(h.methods[r.method].label)}</i></span>`).join('')}</div>
+                    ${m.target ? `<div class="h-target">🎯 ${esc(m.target.label || 'الهدف')}: ناس جداد ${pct(m.target.new_people)} · نفس الناس ${pct(m.target.same_people)}</div>` : ''}
                     ${m.notes ? `<div class="h-notes">${esc(m.notes)}</div>` : ''}
                 </div>
                 <div class="h-big m-${main.method}"><b>${(main.accuracy * 100).toFixed(1)}%</b><span>${esc(h.methods[main.method].label)}</span></div>
