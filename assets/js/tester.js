@@ -126,9 +126,14 @@
 
     function extract126(results) {
         const left = new Array(63).fill(0), right = new Array(63).fill(0);
+        // The model learned hands from 640x480 (4:3) pictures, where x is 0..1 of the width and y of the
+        // height. A phone held upright (3:4) or an HD camera (16:9) would stretch every hand: x (and z,
+        // which MediaPipe measures like x) are rescaled so the hand keeps its real shape, as in 4:3.
+        const v = $('tester-video');
+        const k = (v && v.videoWidth && v.videoHeight) ? (v.videoWidth / v.videoHeight) / (4 / 3) : 1;
         results.multiHandLandmarks.forEach((lm, i) => {
             const flat = [];
-            for (const p of lm) flat.push(p.x, p.y, p.z);
+            for (const p of lm) flat.push(p.x * k, p.y, p.z * k);
             const dst = results.multiHandedness[i]?.label === 'Left' ? left : right;
             for (let j = 0; j < 63; j++) dst[j] = flat[j];
         });
