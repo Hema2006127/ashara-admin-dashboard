@@ -1,9 +1,8 @@
 {
   "model": "LetterClassifierMLP",
-  "num_classes": 31,
+  "num_classes": 30,
   "labels": [
     "ا",
-    "ال",
     "ب",
     "ة",
     "ت",
@@ -34,336 +33,327 @@
     "و",
     "ي"
   ],
-  "val_accuracy": 0.7765979381443299,
-  "unseen_people_accuracy": 0.8072246696035242,
+  "val_accuracy": 0.873,
+  "unseen_people_accuracy": 0.873,
   "normalize": true,
-  "test_accuracy": 0.8072246696035242,
-  "trained_at": "2026-12-17T19:29:54.922626+00:00",
-  "training_data": "صور ArASL + كل داتا التيم لحد المرحلة 2 (33 شخص)",
+  "test_accuracy": 0.853,
+  "trained_at": "2026-12-21T17:29:37.271581+00:00",
+  "training_data": "صور ArASL + كل داتا التيم + داتا الأفاتار (جلسة الكلية) — من غير «ال» (32 شخص)",
   "per_letter": [
     {
-      "letter": "ال",
-      "acc": 0.3017,
+      "letter": "د",
+      "acc": 0.4533,
       "n": 600,
       "confused_with": [
-        "ا",
-        "ل"
+        "ذ",
+        "ش"
       ]
     },
     {
       "letter": "ذ",
-      "acc": 0.3533,
-      "n": 450,
+      "acc": 0.5683,
+      "n": 600,
       "confused_with": [
         "د",
-        "ز"
-      ]
-    },
-    {
-      "letter": "غ",
-      "acc": 0.6,
-      "n": 250,
-      "confused_with": [
-        "ا",
-        "ال"
-      ]
-    },
-    {
-      "letter": "ل",
-      "acc": 0.6467,
-      "n": 450,
-      "confused_with": [
-        "ال",
-        "ب"
-      ]
-    },
-    {
-      "letter": "ق",
-      "acc": 0.67,
-      "n": 300,
-      "confused_with": [
-        "ف",
-        "ذ"
-      ]
-    },
-    {
-      "letter": "د",
-      "acc": 0.6982,
-      "n": 550,
-      "confused_with": [
-        "ذ",
-        "س"
-      ]
-    },
-    {
-      "letter": "ن",
-      "acc": 0.7314,
-      "n": 350,
-      "confused_with": [
-        "ظ",
-        "د"
-      ]
-    },
-    {
-      "letter": "ج",
-      "acc": 0.7356,
-      "n": 450,
-      "confused_with": [
-        "ذ",
-        "د"
-      ]
-    },
-    {
-      "letter": "و",
-      "acc": 0.744,
-      "n": 250,
-      "confused_with": [
-        "د",
-        "ر"
-      ]
-    },
-    {
-      "letter": "ح",
-      "acc": 0.78,
-      "n": 450,
-      "confused_with": [
-        "ج",
-        "ذ"
-      ]
-    },
-    {
-      "letter": "ص",
-      "acc": 0.8267,
-      "n": 300,
-      "confused_with": [
-        "ض",
-        "ف"
+        "ا"
       ]
     },
     {
       "letter": "ظ",
-      "acc": 0.8375,
-      "n": 400,
+      "acc": 0.6345,
+      "n": 550,
       "confused_with": [
         "ط",
-        "د"
-      ]
-    },
-    {
-      "letter": "ا",
-      "acc": 0.855,
-      "n": 400,
-      "confused_with": [
-        "ال",
         "ر"
       ]
     },
     {
       "letter": "خ",
-      "acc": 0.8625,
-      "n": 400,
+      "acc": 0.7267,
+      "n": 300,
       "confused_with": [
         "ي",
-        "ح"
+        "ذ"
       ]
     },
     {
-      "letter": "ع",
-      "acc": 0.8667,
-      "n": 300,
+      "letter": "ة",
+      "acc": 0.7398,
+      "n": 319,
       "confused_with": [
-        "ذ",
+        "ز",
         "ت"
       ]
     },
     {
-      "letter": "ش",
-      "acc": 0.8857,
+      "letter": "ط",
+      "acc": 0.7743,
       "n": 350,
       "confused_with": [
-        "س",
-        "ث"
+        "ر",
+        "ب"
+      ]
+    },
+    {
+      "letter": "ي",
+      "acc": 0.7831,
+      "n": 332,
+      "confused_with": [
+        "ر",
+        "م"
+      ]
+    },
+    {
+      "letter": "ض",
+      "acc": 0.7967,
+      "n": 300,
+      "confused_with": [
+        "ص",
+        "و"
+      ]
+    },
+    {
+      "letter": "ص",
+      "acc": 0.8029,
+      "n": 350,
+      "confused_with": [
+        "ح",
+        "ف"
       ]
     },
     {
       "letter": "ر",
-      "acc": 0.8889,
-      "n": 450,
+      "acc": 0.825,
+      "n": 600,
+      "confused_with": [
+        "ب",
+        "ذ"
+      ]
+    },
+    {
+      "letter": "ز",
+      "acc": 0.852,
+      "n": 500,
+      "confused_with": [
+        "ذ",
+        "ع"
+      ]
+    },
+    {
+      "letter": "ج",
+      "acc": 0.8533,
+      "n": 600,
       "confused_with": [
         "د",
         "ذ"
       ]
     },
     {
-      "letter": "ب",
-      "acc": 0.9175,
-      "n": 400,
-      "confused_with": [
-        "لا",
-        "ر"
-      ]
-    },
-    {
-      "letter": "ة",
-      "acc": 0.92,
-      "n": 250,
-      "confused_with": [
-        "ه",
-        "ز"
-      ]
-    },
-    {
-      "letter": "ه",
-      "acc": 0.93,
+      "letter": "ش",
+      "acc": 0.88,
       "n": 300,
       "confused_with": [
-        "ج",
-        "ح"
-      ]
-    },
-    {
-      "letter": "ط",
-      "acc": 0.9367,
-      "n": 300,
-      "confused_with": [
-        "ظ",
-        "ب"
-      ]
-    },
-    {
-      "letter": "ف",
-      "acc": 0.9422,
-      "n": 450,
-      "confused_with": [
-        "ق",
-        "ذ"
-      ]
-    },
-    {
-      "letter": "ث",
-      "acc": 0.9425,
-      "n": 400,
-      "confused_with": [
-        "ك",
-        "ت"
-      ]
-    },
-    {
-      "letter": "ض",
-      "acc": 0.944,
-      "n": 250,
-      "confused_with": [
-        "ص"
+        "س",
+        "د"
       ]
     },
     {
       "letter": "س",
-      "acc": 0.9486,
-      "n": 350,
+      "acc": 0.8911,
+      "n": 450,
       "confused_with": [
         "ث",
         "ك"
       ]
     },
     {
-      "letter": "ك",
-      "acc": 0.9567,
-      "n": 300,
-      "confused_with": [
-        "س",
-        "ذ"
-      ]
-    },
-    {
-      "letter": "ز",
-      "acc": 0.97,
+      "letter": "ق",
+      "acc": 0.9,
       "n": 400,
       "confused_with": [
-        "د",
-        "ج"
+        "و",
+        "ف"
       ]
     },
     {
-      "letter": "م",
-      "acc": 0.9733,
-      "n": 300,
+      "letter": "ب",
+      "acc": 0.9127,
+      "n": 550,
       "confused_with": [
-        "ي",
-        "ق"
-      ]
-    },
-    {
-      "letter": "ي",
-      "acc": 0.98,
-      "n": 250,
-      "confused_with": [
-        "م"
-      ]
-    },
-    {
-      "letter": "ت",
-      "acc": 0.9875,
-      "n": 400,
-      "confused_with": [
-        "ز",
-        "ث"
+        "ظ",
+        "ر"
       ]
     },
     {
       "letter": "لا",
-      "acc": 0.9967,
+      "acc": 0.919,
+      "n": 284,
+      "confused_with": [
+        "ر",
+        "ز"
+      ]
+    },
+    {
+      "letter": "ف",
+      "acc": 0.9273,
+      "n": 550,
+      "confused_with": [
+        "ن",
+        "ذ"
+      ]
+    },
+    {
+      "letter": "ع",
+      "acc": 0.93,
       "n": 300,
       "confused_with": [
+        "ز",
+        "ض"
+      ]
+    },
+    {
+      "letter": "ث",
+      "acc": 0.9327,
+      "n": 550,
+      "confused_with": [
+        "ت",
+        "ز"
+      ]
+    },
+    {
+      "letter": "م",
+      "acc": 0.9349,
+      "n": 292,
+      "confused_with": [
+        "ي",
+        "ب"
+      ]
+    },
+    {
+      "letter": "و",
+      "acc": 0.9444,
+      "n": 288,
+      "confused_with": [
+        "ف",
+        "ق"
+      ]
+    },
+    {
+      "letter": "ح",
+      "acc": 0.9446,
+      "n": 650,
+      "confused_with": [
+        "ج",
+        "خ"
+      ]
+    },
+    {
+      "letter": "ل",
+      "acc": 0.9545,
+      "n": 550,
+      "confused_with": [
+        "ب",
+        "لا"
+      ]
+    },
+    {
+      "letter": "ه",
+      "acc": 0.9618,
+      "n": 393,
+      "confused_with": [
+        "ج",
+        "ح"
+      ]
+    },
+    {
+      "letter": "ك",
+      "acc": 0.98,
+      "n": 250,
+      "confused_with": [
+        "ث",
+        "ش"
+      ]
+    },
+    {
+      "letter": "غ",
+      "acc": 0.985,
+      "n": 400,
+      "confused_with": [
+        "ع",
         "ن"
       ]
+    },
+    {
+      "letter": "ت",
+      "acc": 0.988,
+      "n": 500,
+      "confused_with": [
+        "ة",
+        "ب"
+      ]
+    },
+    {
+      "letter": "ا",
+      "acc": 0.9957,
+      "n": 700,
+      "confused_with": [
+        "ن",
+        "ر"
+      ]
+    },
+    {
+      "letter": "ن",
+      "acc": 1.0,
+      "n": 290,
+      "confused_with": []
     }
   ],
   "confusions": [
     {
-      "true": "ال",
-      "pred": "ا",
-      "count": 239
+      "true": "د",
+      "pred": "ذ",
+      "count": 182
+    },
+    {
+      "true": "ظ",
+      "pred": "ط",
+      "count": 167
     },
     {
       "true": "ذ",
       "pred": "د",
-      "count": 155
-    },
-    {
-      "true": "ل",
-      "pred": "ال",
-      "count": 108
-    },
-    {
-      "true": "ال",
-      "pred": "ل",
-      "count": 87
-    },
-    {
-      "true": "ح",
-      "pred": "ج",
-      "count": 83
+      "count": 55
     },
     {
       "true": "ذ",
-      "pred": "ز",
-      "count": 83
-    },
-    {
-      "true": "غ",
       "pred": "ا",
-      "count": 76
+      "count": 54
     },
     {
-      "true": "ن",
-      "pred": "ظ",
-      "count": 76
+      "true": "ج",
+      "pred": "د",
+      "count": 52
+    },
+    {
+      "true": "ة",
+      "pred": "ز",
+      "count": 47
+    },
+    {
+      "true": "ذ",
+      "pred": "ل",
+      "count": 46
+    },
+    {
+      "true": "د",
+      "pred": "ش",
+      "count": 41
     }
   ],
-  "test_people": 3,
-  "samples": 87806,
-  "people": 33,
-  "same_people_accuracy": 0.943,
+  "test_people": 7,
+  "samples": 84754,
+  "people": 32,
+  "same_people_accuracy": 0.981,
   "target": {
     "label": "هدف المرحلة 2",
     "new_people": 0.9,
