@@ -1,7 +1,7 @@
 {
-  "version": "1.7.0",
-  "url": "https://github.com/Hema2006127/ashara-admin-dashboard/releases/download/team-v1.7.0/AsharaCollector.exe",
-  "size": 161439940,
-  "sha256": "fd339ea6a5ebcbbff3ade973cb963c26192f68348541346e1cf9f555e39cc400",
-  "notes": "جديد: تبويب «الشات بوت» — جرّب مساعد إشارة وقولنا ردوده صح ولا غلط، واكتب أسئلة بطريقتك، واكتب الإجابات الناقصة. الكلمات: 100 كلمة جديدة (0371-0470)، والـ 200 كلمة اللي فاتوا زي ما هما."
+  "version": "1.8.0",
+  "url": "https://github.com/Hema2006127/ashara-admin-dashboard/releases/download/team-v1.8.0/AsharaCollector.exe",
+  "size": 161466346,
+  "sha256": "f5d38cfaa99b568b9ef858179adafa245e236b335a723b94bfd77c05c6e3b278",
+  "notes": "جديد: «📚 معلومات عامة» في تبويب الشات بوت. كل واحد ياخد موضوع (محدش غيره ياخده) ويجمع أسئلة ومعلومات بمصادرها، لينكات أو PDF. والنسخ واللصق بقوا شغالين في كل الخانات، حتى بالكيبورد العربي."
 }
